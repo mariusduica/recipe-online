@@ -35,6 +35,18 @@ export type Cuisine =
   | 'French'
   | 'Other';
 
+// Nutrition Types
+export interface NutritionInfo {
+  calories?: number;
+  protein?: number; // grams
+  carbohydrates?: number; // grams
+  fat?: number; // grams
+  fiber?: number; // grams
+  sugar?: number; // grams
+  sodium?: number; // milligrams
+  cholesterol?: number; // milligrams
+}
+
 export interface Recipe {
   id: string;
   title: string;
@@ -53,6 +65,15 @@ export interface Recipe {
   author?: User;
   created_at: string;
   updated_at: string;
+  // Nutrition information (per serving)
+  calories?: number;
+  protein?: number;
+  carbohydrates?: number;
+  fat?: number;
+  fiber?: number;
+  sugar?: number;
+  sodium?: number;
+  cholesterol?: number;
 }
 
 export interface RecipeFormData {
@@ -68,6 +89,15 @@ export interface RecipeFormData {
   ingredients: string[];
   instructions: string[];
   tags?: string[];
+  // Nutrition information (optional)
+  calories?: number;
+  protein?: number;
+  carbohydrates?: number;
+  fat?: number;
+  fiber?: number;
+  sugar?: number;
+  sodium?: number;
+  cholesterol?: number;
 }
 
 // Review Types

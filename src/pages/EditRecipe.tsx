@@ -29,6 +29,16 @@ const EditRecipe = () => {
   const [instructions, setInstructions] = useState('');
   const [tags, setTags] = useState('');
 
+  // Nutrition state (optional)
+  const [calories, setCalories] = useState('');
+  const [protein, setProtein] = useState('');
+  const [carbohydrates, setCarbohydrates] = useState('');
+  const [fat, setFat] = useState('');
+  const [fiber, setFiber] = useState('');
+  const [sugar, setSugar] = useState('');
+  const [sodium, setSodium] = useState('');
+  const [cholesterol, setCholesterol] = useState('');
+
   useEffect(() => {
     if (!user || !id) {
       navigate('/login');
@@ -67,6 +77,16 @@ const EditRecipe = () => {
       setIngredients(data.ingredients.join('\n'));
       setInstructions(data.instructions.join('\n'));
       setTags(data.tags?.join(', ') || '');
+
+      // Populate nutrition fields
+      setCalories(data.calories?.toString() || '');
+      setProtein(data.protein?.toString() || '');
+      setCarbohydrates(data.carbohydrates?.toString() || '');
+      setFat(data.fat?.toString() || '');
+      setFiber(data.fiber?.toString() || '');
+      setSugar(data.sugar?.toString() || '');
+      setSodium(data.sodium?.toString() || '');
+      setCholesterol(data.cholesterol?.toString() || '');
 
       setError('');
     } catch (err: any) {
@@ -147,6 +167,16 @@ const EditRecipe = () => {
         return;
       }
 
+      // Parse nutrition values (optional)
+      const caloriesNum = calories ? parseInt(calories) : undefined;
+      const proteinNum = protein ? parseFloat(protein) : undefined;
+      const carbohydratesNum = carbohydrates ? parseFloat(carbohydrates) : undefined;
+      const fatNum = fat ? parseFloat(fat) : undefined;
+      const fiberNum = fiber ? parseFloat(fiber) : undefined;
+      const sugarNum = sugar ? parseFloat(sugar) : undefined;
+      const sodiumNum = sodium ? parseInt(sodium) : undefined;
+      const cholesterolNum = cholesterol ? parseInt(cholesterol) : undefined;
+
       const recipeData = {
         title: title.trim(),
         description: description.trim(),
@@ -160,6 +190,15 @@ const EditRecipe = () => {
         ingredients: ingredientsList,
         instructions: instructionsList,
         tags: tagsList,
+        // Nutrition info (optional)
+        calories: caloriesNum,
+        protein: proteinNum,
+        carbohydrates: carbohydratesNum,
+        fat: fatNum,
+        fiber: fiberNum,
+        sugar: sugarNum,
+        sodium: sodiumNum,
+        cholesterol: cholesterolNum,
       };
 
       await updateRecipe(id, recipeData);
@@ -433,6 +472,155 @@ const EditRecipe = () => {
                   Enter each step on a new line. Be clear and detailed.
                 </p>
               </div>
+            </Card.Content>
+          </Card>
+
+          {/* Nutrition Information */}
+          <Card className="mb-6">
+            <Card.Header>
+              <Card.Title>Nutrition Information (Optional)</Card.Title>
+              <p className="text-sm text-gray-600 mt-1">
+                Add nutritional facts per serving to help users make informed choices
+              </p>
+            </Card.Header>
+            <Card.Content>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label htmlFor="calories" className="block text-sm font-medium text-gray-700 mb-2">
+                    Calories
+                  </label>
+                  <input
+                    type="number"
+                    id="calories"
+                    value={calories}
+                    onChange={(e) => setCalories(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="250"
+                    min="0"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="protein" className="block text-sm font-medium text-gray-700 mb-2">
+                    Protein (g)
+                  </label>
+                  <input
+                    type="number"
+                    id="protein"
+                    value={protein}
+                    onChange={(e) => setProtein(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="12"
+                    min="0"
+                    step="0.1"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="carbohydrates" className="block text-sm font-medium text-gray-700 mb-2">
+                    Carbohydrates (g)
+                  </label>
+                  <input
+                    type="number"
+                    id="carbohydrates"
+                    value={carbohydrates}
+                    onChange={(e) => setCarbohydrates(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="30"
+                    min="0"
+                    step="0.1"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="fat" className="block text-sm font-medium text-gray-700 mb-2">
+                    Fat (g)
+                  </label>
+                  <input
+                    type="number"
+                    id="fat"
+                    value={fat}
+                    onChange={(e) => setFat(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="8"
+                    min="0"
+                    step="0.1"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="fiber" className="block text-sm font-medium text-gray-700 mb-2">
+                    Fiber (g)
+                  </label>
+                  <input
+                    type="number"
+                    id="fiber"
+                    value={fiber}
+                    onChange={(e) => setFiber(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="3"
+                    min="0"
+                    step="0.1"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="sugar" className="block text-sm font-medium text-gray-700 mb-2">
+                    Sugar (g)
+                  </label>
+                  <input
+                    type="number"
+                    id="sugar"
+                    value={sugar}
+                    onChange={(e) => setSugar(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="5"
+                    min="0"
+                    step="0.1"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="sodium" className="block text-sm font-medium text-gray-700 mb-2">
+                    Sodium (mg)
+                  </label>
+                  <input
+                    type="number"
+                    id="sodium"
+                    value={sodium}
+                    onChange={(e) => setSodium(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="300"
+                    min="0"
+                    disabled={submitting}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="cholesterol" className="block text-sm font-medium text-gray-700 mb-2">
+                    Cholesterol (mg)
+                  </label>
+                  <input
+                    type="number"
+                    id="cholesterol"
+                    value={cholesterol}
+                    onChange={(e) => setCholesterol(e.target.value)}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    placeholder="20"
+                    min="0"
+                    disabled={submitting}
+                  />
+                </div>
+              </div>
+              <p className="text-sm text-gray-500 mt-4">
+                💡 Tip: Use nutrition calculators like MyFitnessPal or CalorieKing to calculate nutritional values
+              </p>
             </Card.Content>
           </Card>
 

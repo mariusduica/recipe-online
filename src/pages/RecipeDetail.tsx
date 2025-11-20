@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Button, Card, LoadingSpinner } from '../components/common';
 import ReviewSection from '../components/review/ReviewSection';
+import NutritionLabel from '../components/recipe/NutritionLabel';
 import type { Recipe } from '../types';
 import { getRecipeById, getRecipes, deleteRecipe } from '../services/recipeService';
 import { isFavorite, addFavorite, removeFavorite } from '../services/favoriteService';
@@ -333,6 +334,23 @@ const RecipeDetail = () => {
                 </Card.Content>
               </Card>
             )}
+
+            {/* Nutrition Facts */}
+            <div className="mt-6">
+              <NutritionLabel
+                nutrition={{
+                  calories: recipe.calories,
+                  protein: recipe.protein,
+                  carbohydrates: recipe.carbohydrates,
+                  fat: recipe.fat,
+                  fiber: recipe.fiber,
+                  sugar: recipe.sugar,
+                  sodium: recipe.sodium,
+                  cholesterol: recipe.cholesterol,
+                }}
+                servings={recipe.servings}
+              />
+            </div>
           </div>
 
           {/* Instructions */}
